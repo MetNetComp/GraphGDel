@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the original GraphGDel paper and identify the software version used."
+title: GraphGDel
+version: 0.3.1
+license: MIT
+authors:
+  - family-names: Yang
+    given-names: Ziwei
+  - family-names: Tamura
+    given-names: Takeyuki
+repository-code: "https://github.com/MetNetComp/GraphGDel"
+preferred-citation:
+  type: article
+  title: "GraphGDel: Constructing and Learning Graph Representations of Genome-Scale Metabolic Models for Growth-Coupled Gene Deletion Prediction"
+  authors:
+    - family-names: Yang
+      given-names: Ziwei
+    - family-names: Tamura
+      given-names: Takeyuki
+  journal: IEEE Transactions on Computational Biology and Bioinformatics
+  doi: 10.1109/TCBBIO.2026.3714738
+  year: 2026
