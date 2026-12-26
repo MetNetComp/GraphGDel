@@ -14,6 +14,8 @@ GraphGDel predicts candidate gene deletion strategies for growth-coupled product
 2. **Locate the target in the network.** The graph connects metabolites that share a reaction. Graph-M starts with the molecular features from Meta-M and uses two graph convolutional layers to gather information from neighbors up to two edges away.
 3. **Predict a deletion strategy.** For each gene, Pred-M combines the protein features with the target’s molecular and network features to score gene retention. Genes scoring below the model’s threshold form the candidate deletion set.
 
+GraphGDel learns from gene deletion strategies collected from [MetNetComp](https://www.genome.jp/metnetcomp/database1/indexFiles/). Each strategy supplies gene retention and deletion labels for a target metabolite. The model learns to predict these labels from molecular features and the metabolic network.
+
 The paper’s classifier concatenates the three feature vectors. The bundled models use [element-wise products](docs/custom-data.md#prediction-model) so that the contribution of each protein feature can vary with the target.
 
 ## Installation
@@ -65,6 +67,8 @@ Replace the example files with your own UTF-8 tables. See the [input and trainin
 | metabolites.csv | `metabolite,smiles` | Training and prediction |
 | edges.csv | `source,target` | Training and prediction |
 | labels.csv | `metabolite,gene,retained` | Training |
+
+To prepare `labels.csv` from [MetNetComp](https://www.genome.jp/metnetcomp/database1/indexFiles/), select a reference strategy for each target in your model. Write one row per gene–target pair, with `retained` set to `1` for a retained gene or `0` for a deleted gene. Use the same IDs as in `genes.csv` and `metabolites.csv`.
 
 ## Read the results
 
